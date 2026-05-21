@@ -161,13 +161,13 @@ jupyter
 
 ## Running the notebooks
 
-The four main notebooks are in the `notebooks/` folder.
+The four main notebooks are in the project root directory.
 
 ```bash
-jupyter notebook notebooks/01_deterministic_elastic_net.ipynb
-jupyter notebook notebooks/02_stochastic_l1_softmax.ipynb
-jupyter notebook notebooks/03_deterministic_group_lasso.ipynb
-jupyter notebook notebooks/04_stochastic_group_lasso.ipynb
+01_deterministic_elastic_net.ipynb
+02_stochastic_l1_softmax.ipynb
+03_deterministic_group_lasso.ipynb
+04_stochastic_group_lasso.ipynb
 ```
 
 Each notebook saves output files, summary tables, trajectories, and plots.
