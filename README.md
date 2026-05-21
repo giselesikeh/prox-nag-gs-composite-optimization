@@ -24,17 +24,19 @@ prox-nag-gs-composite-optimization/
 ├── README.md
 ├── requirements.txt
 │
-├── notebooks/
-│   ├── 01_deterministic_elastic_net.ipynb
-│   ├── 02_stochastic_l1_softmax.ipynb
-│   ├── 03_deterministic_group_lasso.ipynb
-│   └── 04_stochastic_group_lasso.ipynb
+├── 01_deterministic_elastic_net.ipynb
+├── 02_stochastic_l1_softmax.ipynb
+├── 03_deterministic_group_lasso.ipynb
+├── 04_stochastic_group_lasso.ipynb
 │
-├── results/
-│   ├── deterministic_elastic_net/
-│   ├── stochastic_l1_softmax/
-│   ├── deterministic_group_lasso/
-│   └── stochastic_group_lasso/
+├── data/
+│   └── MNIST/
+│
+└── results/
+    ├── deterministic_elastic_net/
+    ├── deterministic_group_lasso/
+    ├── stochastic_group_lasso/
+    └── stochastic_l1_softmax/
 
 ```
 
@@ -161,14 +163,13 @@ jupyter
 
 ## Running the notebooks
 
-The four main notebooks are in the project root directory.
+The four main notebooks are in the root folder.
 
 ```bash
-01_deterministic_elastic_net.ipynb
-02_stochastic_l1_softmax.ipynb
-03_deterministic_group_lasso.ipynb
-04_stochastic_group_lasso.ipynb
-```
+jupyter notebook 01_deterministic_elastic_net.ipynb
+jupyter notebook 02_stochastic_l1_softmax.ipynb
+jupyter notebook 03_deterministic_group_lasso.ipynb
+jupyter notebook 04_stochastic_group_lasso.ipynb
 
 Each notebook saves output files, summary tables, trajectories, and plots.
 
