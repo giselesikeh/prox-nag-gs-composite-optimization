@@ -1,0 +1,28 @@
+RUN_TAG: 20260404_120721
+OUT_DIR: /content/drive/MyDrive/Prox-NAG-GS Project/00_updated_deterministic_outputs
+SEEDS: [0, 1, 2, 3, 4]
+
+Benchmark type:
+- Deterministic Elastic Net benchmark
+- objective: 0.5||Ax-b||^2 + lam||x||_1 + 0.5*lam2||x||^2
+
+Easy lam2: 0.001
+Hard lam2: 0.0001
+
+Easy max_iter: 200
+Hard max_iter: 400
+
+Easy Optuna trials per method: 40
+Hard Optuna trials per method: 50
+
+Reference optimum:
+- computed using sklearn ElasticNet as a reliable reference solver
+- plots and threshold tables are based on the optimality gap F(x_k) - F^*
+- gap is clipped below by zero, not absolute value
+
+Fair tuning with Optuna:
+- ISTA: tuned step
+- FISTA: tuned step
+- CP: tuned tau, sigma, theta
+- Prox-NAG-GS: tuned alpha, mu, gamma0 via gamma0 = mu * gamma0_over_mu
+- same tuning budget used across methods

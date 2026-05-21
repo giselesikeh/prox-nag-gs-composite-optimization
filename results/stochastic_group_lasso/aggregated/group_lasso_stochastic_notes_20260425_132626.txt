@@ -1,0 +1,41 @@
+RUN_TAG: 20260425_132626
+SEEDS: [0, 1, 2, 3, 4]
+
+Benchmark:
+Stochastic Group Lasso
+
+Dataset:
+MNIST softmax regression without bias.
+
+Objective:
+(1/n) sum_i CE_i(W) + lambda_group * sum_G ||W_G||_2 + 0.5 * lambda_l2 * ||W||_F^2
+
+Group structure:
+Each group corresponds to one input pixel across all 10 classes.
+Total groups: 784
+Group size: 10
+
+Regularization:
+lambda_group = 0.0001
+lambda_l2 = 1e-05
+
+Training:
+batch_size = 1024
+train_epochs = 50
+tune_epochs = 8
+optuna_trials = 25
+
+Methods:
+- GROUP_PROX_SGD
+- GROUP_PROX_NAG_GS
+
+Fair tuning:
+- GROUP_PROX_SGD: learning rate
+- GROUP_PROX_NAG_GS: alpha, mu, gamma0 with gamma0 = mu * rho, rho >= 1
+- same Optuna trial budget for both methods
+
+Evaluation:
+- full regularized objective evaluated on full train set after each epoch
+- data-fit, group regularization, L2 regularization, and total objective logged separately
+- final and best-validation test accuracy reported
+- group sparsity = fraction of groups with norm <= 0.0001

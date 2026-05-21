@@ -1,0 +1,43 @@
+RUN_TAG: 20260425_114203
+SEEDS: [0, 1, 2, 3, 4]
+
+Benchmark:
+Deterministic Group Lasso
+
+Objective:
+F(x) = 0.5||Ax-b||^2 + 0.5*lambda2||x||^2 + lambda_g * sum_G ||x_G||_2
+
+Problem:
+m = 400
+d = 800
+group_size = 10
+number_of_groups = 80
+true_active_groups = 8
+
+Easy instance:
+A ~ N(0, 1/sqrt(m))
+lambda2 = 0.001
+max_iter = 200
+Optuna trials per method = 40
+
+Hard instance:
+ill-conditioned A with condition number around 1000
+lambda2 = 0.0001
+max_iter = 400
+Optuna trials per method = 50
+
+Compared methods:
+- Group-ISTA
+- Group-FISTA
+- Group Chambolle-Pock
+- Group Prox-NAG-GS
+
+Fair tuning:
+- Group-ISTA: step size
+- Group-FISTA: step size
+- Group-CP: tau, sigma, theta
+- Group Prox-NAG-GS: alpha, mu, gamma0 with gamma0 = mu * rho, rho >= 1
+
+Reference:
+High-precision Group-FISTA with 10000 iterations.
+Optimality gap is F(x_k) - F_star clipped below at zero.
