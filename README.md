@@ -8,9 +8,9 @@ This repository contains the experimental code used for the numerical section of
 
 We consider composite optimization problems of the form
 
-$$
+```math
 F(x)=f(x)+r(x),
-$$
+```
 
 where \(f\) is smooth and \(r\) is convex, nonsmooth, and proximable.
 
@@ -35,17 +35,28 @@ prox-nag-gs-composite-optimization/
 │   ├── stochastic_l1_softmax/
 │   ├── deterministic_group_lasso/
 │   └── stochastic_group_lasso/
-
+│
+└── paper_figures/
+    ├── deterministic_elastic_net/
+    ├── stochastic_l1_softmax/
+    ├── deterministic_group_lasso/
+    └── stochastic_group_lasso/
 ```
 
 ## Benchmarks
 
 ### 1. Deterministic Elastic Net
 
-We solve the deterministic Elastic Net problem:
+We solve
 
-```text
-F(x) = 0.5 ||Ax - b||_2^2 + (lambda_2 / 2) ||x||_2^2 + lambda_1 ||x||_1
+```math
+F(x)
+=
+\frac{1}{2}\|Ax-b\|_2^2
++
+\frac{\lambda_2}{2}\|x\|_2^2
++
+\lambda_1\|x\|_1.
 ```
 
 Compared methods:
@@ -54,6 +65,71 @@ Compared methods:
 - FISTA
 - Chambolle--Pock
 - Prox-NAG-GS
+
+This benchmark evaluates whether Prox-NAG-GS reaches the same solution as standard proximal baselines and whether it improves iteration efficiency.
+
+### 2. Stochastic L1 Softmax Regression
+
+We solve softmax regression on MNIST with entrywise L1 regularization:
+
+```math
+\min_W
+\frac{1}{n}\sum_{i=1}^n \ell_i(W)
++
+\lambda_1\|W\|_1
++
+\frac{\lambda_2}{2}\|W\|_F^2.
+```
+
+Compared methods:
+
+- Prox-SGD
+- Prox-NAG-GS
+
+The benchmark reports the full objective, data-fit term, regularization terms, test accuracy, sparsity, and wall-clock time.
+
+### 3. Deterministic Group Lasso
+
+We solve
+
+```math
+F(x)
+=
+\frac{1}{2}\|Ax-b\|_2^2
++
+\frac{\lambda_2}{2}\|x\|_2^2
++
+\lambda_g \sum_{G\in\mathcal{G}}\|x_G\|_2.
+```
+
+Compared methods:
+
+- Group-ISTA
+- Group-FISTA
+- Group-CP
+- Group Prox-NAG-GS
+
+The groups are contiguous coordinate blocks of size 10.
+
+### 4. Stochastic Group Lasso
+
+We solve MNIST softmax regression with Group Lasso regularization:
+
+```math
+\min_W
+\frac{1}{n}\sum_{i=1}^n \ell_i(W)
++
+\lambda_g\sum_{G\in\mathcal{G}}\|W_G\|_2
++
+\frac{\lambda_2}{2}\|W\|_F^2.
+```
+
+Compared methods:
+
+- Group Prox-SGD
+- Group Prox-NAG-GS
+
+Each input pixel forms one group across the 10 output classes. This gives 784 groups of size 10.
 
 ## Reproducibility
 
