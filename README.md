@@ -35,12 +35,7 @@ prox-nag-gs-composite-optimization/
 │   ├── stochastic_l1_softmax/
 │   ├── deterministic_group_lasso/
 │   └── stochastic_group_lasso/
-│
-└── paper_figures/
-    ├── deterministic_elastic_net/
-    ├── stochastic_l1_softmax/
-    ├── deterministic_group_lasso/
-    └── stochastic_group_lasso/
+
 ```
 
 ## Benchmarks
@@ -139,6 +134,8 @@ Hyperparameters are tuned using Optuna with the same tuning budget for all metho
 
 For stochastic experiments, the full regularized objective is evaluated on the full training set at the end of each epoch.
 
+The experiments were run in Google Colab using an A100 GPU runtime.
+
 Runtime values are wall-clock measurements and are intended for relative comparison within the same implementation. Absolute timings may differ across hardware platforms and optimized implementations.
 
 ## Installation
@@ -160,7 +157,6 @@ torchvision
 optuna
 pandas
 jupyter
-notebook
 ```
 
 ## Running the notebooks
