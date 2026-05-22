@@ -170,6 +170,7 @@ jupyter notebook 01_deterministic_elastic_net.ipynb
 jupyter notebook 02_stochastic_l1_softmax.ipynb
 jupyter notebook 03_deterministic_group_lasso.ipynb
 jupyter notebook 04_stochastic_group_lasso.ipynb
+```
 
 Each notebook saves output files, summary tables, trajectories, and plots.
 
