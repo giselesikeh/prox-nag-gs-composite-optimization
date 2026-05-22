@@ -12,7 +12,7 @@ We consider composite optimization problems of the form
 F(x)=f(x)+r(x),
 ```
 
-where \(f\) is smooth and \(r\) is convex, nonsmooth, and proximable.
+where $f$ is smooth and $r$ is convex, potentially nonsmooth, and proximable.
 
 The experiments study both deterministic and stochastic settings.
 
@@ -179,6 +179,27 @@ The deterministic benchmarks show that Prox-NAG-GS reaches the same final object
 
 The stochastic benchmarks show a more mixed behavior. Prox-NAG-GS tends to reduce the smooth data-fit term more strongly, while Prox-SGD gives stronger sparsity and a lower full regularized objective. This behavior appears for both entrywise L1 regularization and Group Lasso regularization.
 
-## Citation
+---
 
-A citation entry will be added once the preprint is available.
+## 📄 Citation
+
+If you use IRON in your research, please cite our paper:
+
+```bibtex
+@misc{XX2026XXXX,
+      title={Prox-NAG-GS: A Semi-Implicit Proximal Method for Composite Optimization}, 
+      author={Sikeh Gisele Wiykiynyuy and Kelvin Asu Ekuri and Valentin Leplat},
+      year={2026},
+      eprint={2605.XXXXX},
+      archivePrefix={arXiv},
+      primaryClass={math.OC},
+      url={https://arxiv.org/abs/2605.XXXXX}, 
+}
+```
+
+## 📄 License
+
+This project is licensed under the **MIT License** (see `LICENSE`).
+
+**Key points (MIT):**
+
