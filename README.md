@@ -184,7 +184,7 @@ The stochastic benchmarks show a more mixed behavior. Prox-NAG-GS tends to reduc
 
 ## 📄 Citation
 
-If you use IRON in your research, please cite our paper:
+If you use Prox-NAG-GS in your research, please cite our paper:
 
 ```bibtex
 @misc{XX2026XXXX,
