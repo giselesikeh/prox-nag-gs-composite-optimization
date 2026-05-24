@@ -137,7 +137,7 @@ where \(L\) is the smoothness constant of the smooth part \(f\).
 
 The notebook records:
 
-- - objective gaps $F(x_k)-F^\star$ and $F(v_k)-F^\star$;
+- objective gaps $F(x_k)-F^\star$ and $F(v_k)-F^\star$;
 - the augmented Lyapunov quantity used in the proof;
 - the theoretical contraction factor;
 - the mismatch-absorption diagnostic;
