@@ -28,7 +28,6 @@ prox-nag-gs-composite-optimization/
 ├── 02_stochastic_l1_softmax.ipynb
 ├── 03_deterministic_group_lasso.ipynb
 ├── 04_stochastic_group_lasso.ipynb
-<<<<<<< HEAD
 ├── 05_theory_mu_hat_equals_L_diagnostic.ipynb
 │
 ├── results/
@@ -36,18 +35,6 @@ prox-nag-gs-composite-optimization/
 │   ├── stochastic_l1_softmax/
 │   ├── deterministic_group_lasso/
 │   └── stochastic_group_lasso/
-=======
-│
-├── data/
-│   └── MNIST/
-│
-└── results/
-    ├── deterministic_elastic_net/
-    ├── deterministic_group_lasso/
-    ├── stochastic_group_lasso/
-    └── stochastic_l1_softmax/
-
->>>>>>> 1a519cebdca50603e349a72f5c230565c28d4b31
 ```
 
 ## Benchmarks
@@ -193,7 +180,6 @@ jupyter
 
 ## Running the notebooks
 
-<<<<<<< HEAD
 The five main notebooks are in the project root directory.
 
 ```text
@@ -202,15 +188,6 @@ The five main notebooks are in the project root directory.
 03_deterministic_group_lasso.ipynb
 04_stochastic_group_lasso.ipynb
 05_theory_mu_hat_equals_L_diagnostic.ipynb
-=======
-The four main notebooks are in the root folder.
-
-```bash
-jupyter notebook 01_deterministic_elastic_net.ipynb
-jupyter notebook 02_stochastic_l1_softmax.ipynb
-jupyter notebook 03_deterministic_group_lasso.ipynb
-jupyter notebook 04_stochastic_group_lasso.ipynb
->>>>>>> 1a519cebdca50603e349a72f5c230565c28d4b31
 ```
 
 Each notebook saves output files, summary tables, trajectories, and plots.
@@ -221,14 +198,8 @@ The deterministic benchmarks show that Prox-NAG-GS reaches the same final object
 
 The stochastic benchmarks show a more mixed behavior. Prox-NAG-GS tends to reduce the smooth data-fit term more strongly, while Prox-SGD gives stronger sparsity and a lower full regularized objective. This behavior appears for both entrywise L1 regularization and Group Lasso regularization.
 
-<<<<<<< HEAD
 The theory diagnostic confirms that, in the conservative regime \(\widehat{\mu}=L\), the objective gaps decrease, the Lyapunov quantity follows the expected contraction trend, and the mismatch-absorption diagnostic remains nonpositive.
 
-## Citation
-
-A citation entry will be added once the preprint is available.
-=======
----
 
 ## 📄 Citation
 
@@ -252,4 +223,3 @@ This project is licensed under the **MIT License** (see `LICENSE`).
 
 **Key points (MIT):**
 
->>>>>>> 1a519cebdca50603e349a72f5c230565c28d4b31
