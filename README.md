@@ -4,7 +4,7 @@ Numerical experiments for Prox-NAG-GS on deterministic and stochastic composite 
 
 ## Overview
 
-This repository contains the experimental code used for the numerical section of the Prox-NAG-GS composite optimization.
+This repository contains the experimental code used for the numerical section of the Prox-NAG-GS composite optimization paper.
 
 We consider composite optimization problems of the form
 
@@ -14,7 +14,7 @@ F(x)=f(x)+r(x),
 
 where \(f\) is smooth and \(r\) is convex, nonsmooth, and proximable.
 
-The experiments study both deterministic and stochastic settings.
+The experiments study both deterministic and stochastic settings. The repository also includes a theory-supporting diagnostic notebook for the conservative regime \(\widehat{\mu}=L\), which is the sufficient condition used in the convergence proof.
 
 ## Repository structure
 
@@ -24,18 +24,17 @@ prox-nag-gs-composite-optimization/
 ├── README.md
 ├── requirements.txt
 │
-├── notebooks/
-│   ├── 01_deterministic_elastic_net.ipynb
-│   ├── 02_stochastic_l1_softmax.ipynb
-│   ├── 03_deterministic_group_lasso.ipynb
-│   └── 04_stochastic_group_lasso.ipynb
+├── 01_deterministic_elastic_net.ipynb
+├── 02_stochastic_l1_softmax.ipynb
+├── 03_deterministic_group_lasso.ipynb
+├── 04_stochastic_group_lasso.ipynb
+├── 05_theory_mu_hat_equals_L_diagnostic.ipynb
 │
 ├── results/
 │   ├── deterministic_elastic_net/
 │   ├── stochastic_l1_softmax/
 │   ├── deterministic_group_lasso/
 │   └── stochastic_group_lasso/
-
 ```
 
 ## Benchmarks
@@ -126,9 +125,29 @@ Compared methods:
 
 Each input pixel forms one group across the 10 output classes. This gives 784 groups of size 10.
 
+### 5. Theory Diagnostic: \(\widehat{\mu}=L\)
+
+This notebook runs Prox-NAG-GS in the deterministic regime covered by the convergence proof:
+
+```math
+\widehat{\mu}=L,
+```
+
+where \(L\) is the smoothness constant of the smooth part \(f\).
+
+The notebook records:
+
+- objective gaps \(F(x_k)-F^\star\) and \(F(v_k)-F^\star\);
+- the augmented Lyapunov quantity used in the proof;
+- the theoretical contraction factor;
+- the mismatch-absorption diagnostic;
+- CSV files containing the full convergence history.
+
+This experiment supports the theoretical condition used in the deterministic convergence analysis.
+
 ## Reproducibility
 
-All experiments are run over five random seeds.
+All main experiments are run over five random seeds.
 
 Hyperparameters are tuned using Optuna with the same tuning budget for all methods inside each benchmark. In the deterministic experiments, tuning is based on the optimality gap. In the stochastic experiments, tuning is based on validation performance.
 
@@ -161,13 +180,14 @@ jupyter
 
 ## Running the notebooks
 
-The four main notebooks are in the project root directory.
+The five main notebooks are in the project root directory.
 
-```bash
+```text
 01_deterministic_elastic_net.ipynb
 02_stochastic_l1_softmax.ipynb
 03_deterministic_group_lasso.ipynb
 04_stochastic_group_lasso.ipynb
+05_theory_mu_hat_equals_L_diagnostic.ipynb
 ```
 
 Each notebook saves output files, summary tables, trajectories, and plots.
@@ -177,6 +197,8 @@ Each notebook saves output files, summary tables, trajectories, and plots.
 The deterministic benchmarks show that Prox-NAG-GS reaches the same final objective as the baseline proximal methods while requiring fewer iterations. The strongest deterministic result is obtained on the Group Lasso benchmark, where Prox-NAG-GS also gives the lowest wall-clock time.
 
 The stochastic benchmarks show a more mixed behavior. Prox-NAG-GS tends to reduce the smooth data-fit term more strongly, while Prox-SGD gives stronger sparsity and a lower full regularized objective. This behavior appears for both entrywise L1 regularization and Group Lasso regularization.
+
+The theory diagnostic confirms that, in the conservative regime \(\widehat{\mu}=L\), the objective gaps decrease, the Lyapunov quantity follows the expected contraction trend, and the mismatch-absorption diagnostic remains nonpositive.
 
 ## Citation
 
