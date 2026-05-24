@@ -125,7 +125,7 @@ Compared methods:
 
 Each input pixel forms one group across the 10 output classes. This gives 784 groups of size 10.
 
-### 5. Theory Diagnostic: \(\widehat{\mu}=L\)
+### 5. Theory Diagnostic:  $\widehat{\mu}=L$.
 
 This notebook runs Prox-NAG-GS in the deterministic regime covered by the convergence proof:
 
@@ -137,7 +137,7 @@ where \(L\) is the smoothness constant of the smooth part \(f\).
 
 The notebook records:
 
-- - objective gaps $F(x_k)-F^\star$ and $F(v_k)-F^\star$;;
+- - objective gaps $F(x_k)-F^\star$ and $F(v_k)-F^\star$;
 - the augmented Lyapunov quantity used in the proof;
 - the theoretical contraction factor;
 - the mismatch-absorption diagnostic;
