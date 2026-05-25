@@ -221,5 +221,4 @@ If you use Prox-NAG-GS in your research, please cite our paper:
 
 This project is licensed under the **MIT License** (see `LICENSE`).
 
-**Key points (MIT):**
 
