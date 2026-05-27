@@ -206,14 +206,14 @@ The theory diagnostic confirms that, in the conservative regime \(\widehat{\mu}=
 If you use Prox-NAG-GS in your research, please cite our paper:
 
 ```bibtex
-@misc{XX2026XXXX,
+@misc{wiykiynyuy2026proxnaggssemiimplicitproximalmethod,
       title={Prox-NAG-GS: A Semi-Implicit Proximal Method for Composite Optimization}, 
       author={Sikeh Gisele Wiykiynyuy and Kelvin Asu Ekuri and Valentin Leplat},
       year={2026},
-      eprint={2605.XXXXX},
+      eprint={2605.26260},
       archivePrefix={arXiv},
       primaryClass={math.OC},
-      url={https://arxiv.org/abs/2605.XXXXX}, 
+      url={https://arxiv.org/abs/2605.26260}, 
 }
 ```
 
