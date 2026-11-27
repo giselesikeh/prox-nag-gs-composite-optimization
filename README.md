@@ -29,12 +29,16 @@ prox-nag-gs-composite-optimization/
 ├── 03_deterministic_group_lasso.ipynb
 ├── 04_stochastic_group_lasso.ipynb
 ├── 05_theory_mu_hat_equals_L_diagnostic.ipynb
+├── 06_deterministic_group_lasso_scaling.ipynb
+├── 07_deterministic_elastic_net_scaling.ipynb
 │
 ├── results/
 │   ├── deterministic_elastic_net/
 │   ├── stochastic_l1_softmax/
 │   ├── deterministic_group_lasso/
-│   └── stochastic_group_lasso/
+│   ├── stochastic_group_lasso/
+│   ├── deterministic_group_lasso_scaling/
+│   └── deterministic_elastic_net_scaling/
 ```
 
 ## Benchmarks
@@ -145,6 +149,35 @@ The notebook records:
 
 This experiment supports the theoretical condition used in the deterministic convergence analysis.
 
+### 6. Deterministic Group Lasso: Scaling Study
+
+Runs the deterministic Group Lasso benchmark at four problem sizes,
+$(m,d)\in\{(400,800),(2000,4000),(5000,10000),(10000,20000)\}$,
+with condition number $10^3$ and five seeds.
+
+Compared methods:
+
+- Group-ISTA
+- Group-FISTA
+- Group-CP
+- Group Prox-NAG-GS
+
+Accuracy is measured by the certified gap $F(x_k)-D_{\mathrm{ref}}$, where $D_{\mathrm{ref}}$ is a dual lower bound from a reference solution with primal–dual gap at most $10^{-11}$. The notebook reports iterations and wall-clock time to reach $10^{-6}$ and $10^{-8}$. It also includes:
+
+- a comparison of QR- and DCT-based matrix generators at $(400,800)$;
+- a conditioning study with condition number $10^4$ at $(2000,4000)$.
+
+### 7. Deterministic Elastic Net: Scaling Study
+
+Same protocol as notebook 06, applied to the deterministic Elastic Net problem.
+
+Compared methods:
+
+- ISTA
+- FISTA
+- Chambolle--Pock
+- Prox-NAG-GS
+
 ## Reproducibility
 
 All main experiments are run over five random seeds.
@@ -153,7 +186,7 @@ Hyperparameters are tuned using Optuna with the same tuning budget for all metho
 
 For stochastic experiments, the full regularized objective is evaluated on the full training set at the end of each epoch.
 
-The experiments were run in Google Colab using an A100 GPU runtime.
+The experiments were run in Google Colab using an A100 GPU runtime. Notebooks 06 and 07 use NumPy/SciPy on the CPU; their timings were measured on an 8-core CPU.
 
 Runtime values are wall-clock measurements and are intended for relative comparison within the same implementation. Absolute timings may differ across hardware platforms and optimized implementations.
 
@@ -180,7 +213,7 @@ jupyter
 
 ## Running the notebooks
 
-The five main notebooks are in the project root directory.
+The seven notebooks are in the project root directory.
 
 ```text
 01_deterministic_elastic_net.ipynb
@@ -188,6 +221,8 @@ The five main notebooks are in the project root directory.
 03_deterministic_group_lasso.ipynb
 04_stochastic_group_lasso.ipynb
 05_theory_mu_hat_equals_L_diagnostic.ipynb
+06_deterministic_group_lasso_scaling.ipynb
+07_deterministic_elastic_net_scaling.ipynb
 ```
 
 Each notebook saves output files, summary tables, trajectories, and plots.
