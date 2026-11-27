@@ -1,0 +1,18 @@
+\begin{tabular}{lllrrrrrrrrrrrrr}
+\toprule
+variant & algorithm & method & n_seeds & reached_1e-6_reference_primal & reached_1e-6_certified & index0_1e-6_mean & index0_1e-6_std & certified_index0_1e-6_mean & time_1e-6_mean & time_1e-6_std & total_time_mean & final_obj_mean & nnz_or_active_groups_mean & ista_step_cap & alpha_max \\
+\midrule
+reference & G_ISTA & Group-ISTA & 5 & 5 & -- & 161.6000 & 23.5300 & -- & 0.1929 & -- & -- & -- & -- & 1.0000 & 1.0000 \\
+reference & G_FISTA & Group-FISTA & 5 & 5 & -- & 88.6000 & 4.5900 & -- & 0.1171 & -- & -- & -- & -- & 1.0000 & 1.0000 \\
+reference & G_CP & Group-CP & 5 & 5 & -- & 140.4000 & 11.9400 & -- & 0.1738 & -- & -- & -- & -- & 1.0000 & 1.0000 \\
+reference & G_PROX_NAG_GS & Group Prox-NAG-GS & 5 & 5 & -- & 30.8000 & 1.7200 & -- & 0.0308 & -- & -- & -- & -- & 1.0000 & 1.0000 \\
+qr & G_ISTA & Group-ISTA & 5 & 5 & 5.0000 & 162.0000 & 18.0555 & 162.0000 & 0.0304 & 0.0030 & 0.0715 & 0.9827 & 9.0000 & 1.0000 & 1.0000 \\
+qr & G_FISTA & Group-FISTA & 5 & 5 & 5.0000 & 93.0000 & 7.8230 & 93.0000 & 0.0185 & 0.0012 & 0.0740 & 0.9827 & 9.0000 & 1.0000 & 1.0000 \\
+qr & G_CP & Group-CP & 5 & 5 & 5.0000 & 150.6000 & 13.1697 & 150.6000 & 0.0289 & 0.0032 & 0.0755 & 0.9827 & 9.0000 & 1.0000 & 1.0000 \\
+qr & G_PROX_NAG_GS & Group Prox-NAG-GS & 5 & 5 & 5.0000 & 32.0000 & 3.9497 & 32.0000 & 0.0073 & 0.0010 & 0.0758 & 0.9827 & 9.0000 & 1.0000 & 1.0000 \\
+dct & G_ISTA & Group-ISTA & 5 & 5 & 5.0000 & 175.0000 & 35.3157 & 175.0000 & 0.0340 & 0.0082 & 0.0745 & 0.9384 & 10.0000 & 1.0000 & 1.0000 \\
+dct & G_FISTA & Group-FISTA & 5 & 5 & 5.0000 & 94.6000 & 7.7097 & 94.6000 & 0.0191 & 0.0024 & 0.0785 & 0.9384 & 10.0000 & 1.0000 & 1.0000 \\
+dct & G_CP & Group-CP & 5 & 5 & 5.0000 & 163.2000 & 34.9136 & 163.2000 & 0.0339 & 0.0076 & 0.0797 & 0.9384 & 10.0000 & 1.0000 & 1.0000 \\
+dct & G_PROX_NAG_GS & Group Prox-NAG-GS & 5 & 5 & 5.0000 & 33.4000 & 3.3226 & 33.4000 & 0.0075 & 0.0010 & 0.0802 & 0.9384 & 10.0000 & 1.0000 & 1.0000 \\
+\bottomrule
+\end{tabular}

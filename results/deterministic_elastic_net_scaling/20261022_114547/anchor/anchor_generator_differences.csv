@@ -1,0 +1,5 @@
+variant,vs,method,index0_ref,index0_variant,rel_diff_pct,diff_in_ref_std_units
+dct,qr,ISTA,110.4,109.8,-0.543478260869573,-0.03291738229732129
+dct,qr,FISTA,62.8,62.8,0.0,0.0
+dct,qr,Chambolle-Pock,96.6,94.0,-2.691511387163555,-0.1426419899550566
+dct,qr,Prox-NAG-GS,23.2,23.6,1.724137931034492,0.34299717028501947
